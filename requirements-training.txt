@@ -1,0 +1,10 @@
+# Extra packages for the training notebooks (GPU). Pinned versions are the ones the notebooks install;
+# torch and torchvision were those preinstalled on Kaggle (T4 GPU).
+-r requirements.txt
+torchvision
+matplotlib
+statsmodels
+timm==1.0.15
+grad-cam==1.5.4
+rembg==2.0.62
+onnxruntime-gpu

@@ -976,3 +976,20 @@ for name in [n for n, s in JOBS if "+" in n]:
     np.savez_compressed(f, val_logits=lv, val_y=yv, val_ids=va.image_id.values, test_logits=lt, test_y=yt, test_ids=te.image_id.values, hn_logits=lh, hn_ids=hn.image_id.values)
     print("saved", f, "acc", (lt.argmax(1) == yt).mean())'''),
 ], "09_strict_replication.ipynb")
+
+# ============================================================================ 10 binary baseline
+nb([
+    md("""# 10 · Binary baseline: one ConvNeXt-S trained on "Manipuri vs. other textiles"
+Same folds, recipe and checkpoint rule as the main protocol, but all seven Manipuri categories are merged into one class. No look-alikes in training."""),
+    code(SETUP),
+    code(r'''import time, numpy as np
+BK = "convnext_small" if not SMOKE else "smoke_tiny"; cfg.protocol = "A"; cfg.out_dir = f"{OUT_DIR}/binary"
+d2 = df.copy(); d2.loc[~d2.label.isin(["Non_Manipuri", B.HARD_NEG]), "label"] = B.CLASSES[0]      # one merged Manipuri class
+_w = B.class_weights
+def two_class_weights(tr):                       # inverse frequency over the two classes present; absent outputs get weight 0
+    n = tr.label.value_counts(); return torch.tensor([len(tr) / (2 * n[c]) if c in n.index else 0.0 for c in B.CLASSES], dtype=torch.float32)
+import torch; B.class_weights = two_class_weights
+t0 = time.time(); B.run_cv(BK, d2, cfg, log=print, save_ckpt=False); print(f"done in {(time.time() - t0) / 60:.1f} min")
+F = B.load_cv(cfg.out_dir, "A", BK, folds=cfg.folds)
+print("binary accuracy", np.mean([(f["test_logits"].argmax(1) == f["test_y"]).mean() for f in F]), "look-alikes accepted", np.mean([(f["hn_logits"].argmax(1) != B.NON_MANIPURI).mean() for f in F]))'''),
+], "10_binary_baseline.ipynb")

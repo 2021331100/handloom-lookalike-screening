@@ -127,7 +127,7 @@ test. Report these results together with accuracy.
 | source_evidence | why that source_type was assigned |
 | capture_device, capture_date | from EXIF, where present |
 | location | home_smartphone / sylhet_market / komolganj / family_collection / online / unconfirmed |
-| release | `public` (own photographs) or `restricted` (online images) |
+| release | `public` (188 dated phone photographs, included here) or `restricted` (online images and images without capture evidence) |
 | width, height | size of the released image |
 | orig_width, orig_height | size before resizing |
 | letterbox_cropped | yes if dark borders were removed |

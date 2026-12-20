@@ -7,14 +7,31 @@
 - `kaggle/logs/`: saved model predictions and DINOv2 features that these scripts read.
 - `results/`: the tables behind every number in the paper.
 
-Images are not in this repository. Own photographs and, on request, the online images will be released after review.
+`data/photos_own/` holds the 188 dated phone photographs taken by the team (shared with the permission of the owners of the items; non-commercial research use). The other 1,468 images were collected online or lack capture evidence. They are not redistributed here and are available on request.
 
-## Reproduce the main tables without images or a GPU
+## Reproduce the results with one command (no images, no GPU, about 10 minutes)
 
 ```
-pip install numpy pandas scipy scikit-learn torch pillow
-python analysis/fusion.py
-python analysis/strict.py
-python analysis/ood_baselines.py
-python analysis/fusion_rules.py
+pip install -r requirements.txt
+python reproduce.py
 ```
+
+It recomputes the main numbers from the saved model predictions, compares each with the value in the paper and prints `ALL CHECKS PASSED`.
+
+## Where each claim comes from
+
+| Claim in the paper | Training notebook | Saved predictions (`kaggle/logs/`) | Check |
+|---|---|---|---|
+| Six models, five folds (Table II) | `01_train_cross_validation` | `bvrb-02a-results` | `reproduce.py` |
+| Extra seeds | `01` with other seeds | `bvrb-01d-seeds` | `analysis/fusion.py` |
+| Rejection rules (Table III) | `08_hybrid_gate` (features) | `bvrb-08-hybrid-gate` | `analysis/ood_baselines.py` |
+| Three-view screening (Table IV) | `05_textile_focused_training` | `bvrb-05-textile` | `analysis/fusion.py`, `fusion_rules.py` |
+| Strict replication, fixed 20th epoch (Table V) | `09_strict_replication` (`cfg.extra["select"] = "last"`) | `bvrb-09a-strict`, `bvrb-09b-strict` | `analysis/strict.py` |
+| New places, 188 dated photographs | `07_session_disjoint`, `09` | `bvrb-07-session-disjoint`, `bvrb-09a/b-strict` | `reproduce.py` |
+| Training with look-alikes | `01` (protocol B) | `bvrb-01c-protocol-b` | `reproduce.py`, `analysis/imitation_ab.py` |
+| Why look-alikes are accepted | none | `bvrb-08-hybrid-gate` | `analysis/similarity.py` (needs the annotators' sheets); values in `results/similarity.csv` |
+
+## Training again
+
+The notebooks `00` to `10` run on Colab or Kaggle with a T4 GPU (`requirements-training.txt`). They need all 1,656 images, 1,468 of which are only
+available on request, so retraining is not possible from this repository alone. GPU training is not bit-for-bit deterministic.
