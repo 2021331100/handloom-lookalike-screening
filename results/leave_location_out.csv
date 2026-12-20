@@ -1,0 +1,5 @@
+held_out,n_test,classes,accuracy,balanced_accuracy,called_non_manipuri,per_class,imitation_FAR
+sylhet_market,85,3,0.9529411764705882,0.9619047619047619,0.011764705882352941,"{'Chakchabi_Leifanek': 0.886, 'Fanek_Lahing': 1.0, 'Khudei_Pheisom': 1.0}",0.38823529411764707
+home,140,4,0.9,0.924191102123357,0.050359712230215826,"{'Chakchabi_Leifanek': 0.884, 'Fanek_Lahing': 0.9, 'Khudei_Pheisom': 0.913, 'Non_Manipuri': 1.0}",0.32941176470588235
+komolganj_family,32,3,0.96875,0.9803921568627452,0.03125,"{'Chakchabi_Leifanek': 1.0, 'Leitereng_Kajenglei': 0.941, 'Pollei_Potloi': 1.0}",0.4
+all_own_photos,259,6,0.8378378378378378,0.9044407094711974,0.07751937984496124,"{'Chakchabi_Leifanek': 0.662, 'Fanek_Lahing': 0.866, 'Khudei_Pheisom': 0.954, 'Leitereng_Kajenglei': 0.944, 'Pollei_Potloi': 1.0, 'Non_Manipuri': 1.0}",0.27058823529411763

@@ -1,0 +1,10 @@
+model,mean_group_acc,worst_group_acc,worst_group,n_groups
+cnn_scratch,0.8354434889604441,0.47282608695652173,Non_Manipuri / online,13
+convnext_small,0.9840102011638531,0.9473684210526315,Leitereng_Kajenglei / online,13
+convnext_small+fgonly,0.9593862826995889,0.8902439024390244,Fanek_Lahing / own_photo,13
+convnext_small+patch,0.9826922336962508,0.9390243902439024,Fanek_Lahing / own_photo,13
+convnext_small+srcaug,0.9905416629341158,0.9728260869565217,Non_Manipuri / online,13
+dinov2_probe,0.9691712036546112,0.926829268292683,Fanek_Lahing / own_photo,13
+efficientnet_b0,0.9399693898360636,0.8536585365853658,Fanek_Lahing / own_photo,13
+resnet50,0.9492115315131922,0.8668478260869565,Non_Manipuri / online,13
+vit_base,0.9750968923912386,0.9433962264150944,Pollei_Potloi / online,13

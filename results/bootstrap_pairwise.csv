@@ -1,0 +1,9 @@
+comparison,f1_diff,diff_95CI,p_two_sided
+convnext_small − cnn_scratch,0.21763723972519533,"[0.1908, 0.2484]",0.0
+convnext_small − convnext_small+fgonly,0.020900767420440003,"[0.0094, 0.0329]",0.001
+convnext_small − convnext_small+patch,-0.0006902981860188451,"[-0.0105, 0.0089]",0.933
+convnext_small − convnext_small+srcaug,-0.00576608395157896,"[-0.0142, 0.0018]",0.14
+convnext_small − dinov2_probe,0.016594979291536305,"[0.0060, 0.0283]",0.001
+convnext_small − efficientnet_b0,0.07020606529545415,"[0.0554, 0.0877]",0.0
+convnext_small − resnet50,0.04780562473330996,"[0.0335, 0.0640]",0.0
+convnext_small − vit_base,0.00549519407218213,"[-0.0053, 0.0161]",0.294

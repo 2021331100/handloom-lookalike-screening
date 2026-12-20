@@ -1,0 +1,7 @@
+,accuracy,accuracy,balanced_accuracy,balanced_accuracy,macro_f1,macro_f1
+,mean,std,mean,std,mean,std
+variant,,,,,,
+A_background_removed,0.9344,0.0131,0.9453,0.0202,0.9477,0.0111
+B_background_only,0.423,0.0322,0.386,0.047,0.4189,0.0453
+C_centre_patch,0.8996,0.0284,0.9239,0.0356,0.9158,0.0249
+original,0.9784,0.0067,0.9782,0.0093,0.9799,0.008
