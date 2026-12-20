@@ -28,11 +28,12 @@ It recomputes the main numbers from the saved model predictions, compares each w
 | Three-view screening (Table IV) | `05_textile_focused_training` | `bvrb-05-textile` | `analysis/fusion.py`, `fusion_rules.py` |
 | Strict replication, fixed 20th epoch (Table V) | `09_strict_replication` (`cfg.extra["select"] = "last"`) | `bvrb-09a-strict`, `bvrb-09b-strict` | `analysis/strict.py` |
 | New places, 188 dated photographs | `07_session_disjoint`, `09` | `bvrb-07-session-disjoint`, `bvrb-09a/b-strict` | `reproduce.py` |
+| ReAct and ASH-S (Table III) | `11_react_ash` | `bvrb-11-react-ash` | `analysis/react_ash.py` |
 | Binary baseline | `10_binary_baseline` | `bvrb-10-binary` | `analysis/binary.py` |
 | Training with look-alikes | `01` (protocol B) | `bvrb-01c-protocol-b` | `reproduce.py`, `analysis/imitation_ab.py` |
 | Why look-alikes are accepted | none | `bvrb-08-hybrid-gate` | `analysis/similarity.py` (needs the annotators' sheets); values in `results/similarity.csv` |
 
 ## Training again
 
-The notebooks `00` to `10` run on Colab or Kaggle with a T4 GPU (`requirements-training.txt`). They need all 1,656 images, 1,468 of which are only
+The notebooks `00` to `11` run on Colab or Kaggle with a T4 GPU (`requirements-training.txt`). They need all 1,656 images, 1,468 of which are only
 available on request, so retraining is not possible from this repository alone. GPU training is not bit-for-bit deterministic.
