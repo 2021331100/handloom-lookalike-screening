@@ -123,7 +123,7 @@ def load_metadata(cfg: CFG) -> pd.DataFrame:
     det = df["source_type"].map({"online": "online", "smartphone_capture": "own_photo", "camera_capture": "own_photo"}).fillna("unconfirmed")
     df["origin"] = [("online" if l == "online" else "own_photo" if l in own else d) if l else d for l, d in zip(loc, det)]
     missing = df.loc[~df["path"].map(os.path.exists), "file"].tolist()
-    if missing:
+    if (missing) and os.path.isdir(os.path.join(cfg.data_root, "images")):   # analyses of saved predictions run without images
         raise FileNotFoundError(f"{len(missing)} images listed in metadata.csv are missing, e.g. {missing[:3]}")
     return df
 

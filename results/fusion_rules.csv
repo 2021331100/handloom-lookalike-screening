@@ -1,0 +1,21 @@
+folds,system,rule,genuine95,lookalike95,genuine90,lookalike90
+main,three views,mean log-prob (ours),95.6,4.9,90.3,1.9
+main,three views,mean probability,95.7,11.3,90.2,2.6
+main,three views,mean log-odds,95.5,5.4,90.3,1.9
+main,three views,minimum (all must agree),95.8,12.5,90.7,3.3
+main,three views,maximum (any may accept),95.6,5.6,90.7,1.9
+main,three seeds,mean log-prob (ours),96.0,8.5,90.8,3.5
+main,three seeds,mean probability,96.5,12.0,90.4,4.0
+main,three seeds,mean log-odds,96.2,8.9,90.9,3.3
+main,three seeds,minimum (all must agree),96.8,14.4,90.5,5.2
+main,three seeds,maximum (any may accept),95.2,7.5,89.8,3.1
+strict,three views,mean log-prob (ours),94.2,8.7,91.0,4.0
+strict,three views,mean probability,94.8,12.0,90.0,4.7
+strict,three views,mean log-odds,94.7,9.6,91.1,4.5
+strict,three views,minimum (all must agree),95.5,14.6,89.8,5.9
+strict,three views,maximum (any may accept),95.6,13.4,91.2,4.9
+strict,three seeds,mean log-prob (ours),93.7,11.1,88.9,4.0
+strict,three seeds,mean probability,94.4,14.6,89.4,5.2
+strict,three seeds,mean log-odds,93.6,12.2,89.2,4.5
+strict,three seeds,minimum (all must agree),93.9,16.0,89.7,6.4
+strict,three seeds,maximum (any may accept),93.6,13.4,90.6,5.2
