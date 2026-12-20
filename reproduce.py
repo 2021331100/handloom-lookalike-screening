@@ -7,7 +7,7 @@ def check(name, got, paper, tol=0.051):
     ok = abs(got - paper) <= tol; bad.extend([] if ok else [name]); print(f"{'ok  ' if ok else 'FAIL'} {name}: recomputed {got:.1f}, paper {paper}")
 from sklearn.metrics import f1_score
 load = lambda p, proto, m: sorted(B.load_cv(L + p, proto, m), key=lambda d: int(d["fold"]))
-print("== Table II: six models (accuracy, macro-F1, other textiles accepted, look-alikes accepted; %)")
+print("== Table II: six models, most probable class (accuracy, macro-F1, other textiles accepted, look-alikes accepted; %)")
 T2 = {"convnext_small": (97.8, 98.0, 1.4, 39.8), "vit_base": (97.4, 97.5, 0.5, 57.4), "dinov2_probe": (95.4, 96.3, 6.8, 59.1),
       "resnet50": (92.8, 93.2, 13.6, 45.2), "efficientnet_b0": (91.4, 91.2, 12.7, 69.2), "cnn_scratch": (75.9, 76.2, 52.9, 88.5)}
 for m, want in T2.items():
@@ -26,8 +26,8 @@ V = [np.load(L + p, allow_pickle=True) for p in ("bvrb-07-session-disjoint/resul
 q = (meta.loc[V[0]["test_ids"], "release"] == "public").values; y = V[0]["test_y"]; assert q.sum() == 188
 lp = np.mean([np.log(np.clip(B.softmax(d["test_logits"], B.fit_temperature(d["val_logits"], d["val_y"])), 1e-12, 1)) for d in V], 0)
 check("global model correct", (V[0]["test_logits"].argmax(1) == y)[q].sum(), 153, 0); check("three-view correct", (lp.argmax(1) == y)[q].sum(), 169, 0)
-print("== Tables III-V: rerun the analysis scripts and compare with results/")
-for s, f in (("ood_baselines", "ood_baselines.csv"), ("fusion", "fusion_results.csv"), ("strict", "strict_results.csv"), ("fusion_rules", "fusion_rules.csv"), ("binary", "binary_results.csv"), ("react_ash", "react_ash.csv")):
+print("== Tables II-IV and supporting analyses: rerun the analysis scripts and compare with results/")
+for s, f in (("ood_baselines", "ood_baselines.csv"), ("fusion", "fusion_results.csv"), ("strict", "strict_results.csv"), ("fusion_rules", "fusion_rules.csv"), ("binary", "binary_results.csv"), ("react_ash", "react_ash.csv"), ("energy_models", "energy_models.csv"), ("fair_ood", "fair_ood.csv"), ("fair_strict", "fair_strict.csv")):
     p = subprocess.run([sys.executable, "-W", "ignore", f"{R}/analysis/{s}.py"], capture_output=True, text=True)
     if p.returncode: print(p.stderr[-600:]); bad.append(s); print("FAIL", s); continue
     same = open(f"{R}/analysis/{f}").read() == open(f"{R}/results/{f}").read()
