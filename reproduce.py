@@ -27,7 +27,7 @@ q = (meta.loc[V[0]["test_ids"], "release"] == "public").values; y = V[0]["test_y
 lp = np.mean([np.log(np.clip(B.softmax(d["test_logits"], B.fit_temperature(d["val_logits"], d["val_y"])), 1e-12, 1)) for d in V], 0)
 check("global model correct", (V[0]["test_logits"].argmax(1) == y)[q].sum(), 153, 0); check("three-view correct", (lp.argmax(1) == y)[q].sum(), 169, 0)
 print("== Tables III-V: rerun the analysis scripts and compare with results/")
-for s, f in (("ood_baselines", "ood_baselines.csv"), ("fusion", "fusion_results.csv"), ("strict", "strict_results.csv"), ("fusion_rules", "fusion_rules.csv")):
+for s, f in (("ood_baselines", "ood_baselines.csv"), ("fusion", "fusion_results.csv"), ("strict", "strict_results.csv"), ("fusion_rules", "fusion_rules.csv"), ("binary", "binary_results.csv")):
     p = subprocess.run([sys.executable, "-W", "ignore", f"{R}/analysis/{s}.py"], capture_output=True, text=True)
     if p.returncode: print(p.stderr[-600:]); bad.append(s); print("FAIL", s); continue
     same = open(f"{R}/analysis/{f}").read() == open(f"{R}/results/{f}").read()
