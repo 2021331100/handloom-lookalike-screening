@@ -25,8 +25,8 @@ Acceptance in the paper means: the predicted class is Manipuri **and** the score
 | Claim in the paper | Training notebook | Saved predictions (`kaggle/logs/`) | Check |
 |---|---|---|---|
 | Models, most probable class and energy (Table II) | `01_train_cross_validation`, `10_binary_baseline` | `bvrb-02a-results`, `bvrb-01d-seeds`, `bvrb-10-binary` | `reproduce.py`, `analysis/energy_models.py` |
-| Rejection rules (Table III) | `05`, `11_react_ash`, `12_features_control` | `bvrb-05-textile`, `bvrb-11-react-ash`, `bvrb-12-features-control` | `analysis/fair_ood.py` |
-| Strict folds (Table IV) | `09_strict_replication` (20th epoch, `cfg.extra["select"] = "last"`) | `bvrb-09a-strict`, `bvrb-09b-strict` | `analysis/fair_strict.py`, `analysis/strict.py` |
+| Rejection rules (Table III) | `05`, `11_react_ash`, `12_features_control` | `bvrb-05-textile`, `bvrb-11-react-ash`, `bvrb-12-features-control` | `analysis/final_checks.py` (FPR95, AUROC, ensembles, intervals), `analysis/fair_ood.py` |
+| Strict folds (Table IV) | `09_strict_replication` (20th epoch, `cfg.extra["select"] = "last"`) | `bvrb-09a-strict`, `bvrb-09b-strict` | `analysis/final_checks.py`, `analysis/fair_strict.py`, `analysis/strict.py` |
 | New places, 188 dated photographs | `07_session_disjoint`, `09`, `12` | `bvrb-07-session-disjoint`, `bvrb-09a/b-strict` | `reproduce.py`, `analysis/fair_strict.py` |
 | Training with look-alikes | `01` (protocol B) | `bvrb-01c-protocol-b` | `reproduce.py` |
 | Why look-alikes are accepted | none | `bvrb-08-hybrid-gate` | values in `results/similarity.csv` |
